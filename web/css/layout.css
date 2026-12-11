@@ -1,0 +1,56 @@
+/* App shell, top navigation bar, sticky tab bar, and page transitions */
+.app { position:relative; z-index:1; max-width:480px; margin:0 auto; }
+
+/* NAV */
+.nav {
+  display:flex; align-items:center; justify-content:space-between; padding:14px 18px;
+  background: rgba(15,19,24,0.95);
+  border-radius: var(--radius); margin-bottom: 14px;
+  border: 1px solid var(--border2);
+  box-shadow: 0 1px 0 rgba(212,165,116,0.08), 0 4px 24px rgba(0,0,0,0.6);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(12px);
+}
+.nav-l { display:flex; align-items:center; gap:14px; }
+.nav-title {
+  font-size:17px !important; font-weight:900 !important; letter-spacing:-0.5px !important;
+  color:var(--tx);
+  background: linear-gradient(135deg,#e8c99a,#d4a574);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.nav-logo-wrap {
+  width:42px; height:42px; border-radius:12px;
+  background: linear-gradient(135deg, #d4a574, #b8944d) !important;
+  border: none;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow: 0 0 0 1px rgba(212,165,116,0.3), 0 4px 16px rgba(212,165,116,0.25) !important;
+  position:relative; overflow:visible; flex-shrink:0;
+}
+.nav-logo-wrap svg { width:24px; height:24px; display:block; }
+
+/* TABS */
+.tabs {
+  display:flex; background: rgba(15,19,24,0.9); border-radius:var(--radius);
+  padding:4px; margin-bottom:16px; gap:3px; border:1px solid var(--border);
+  position:sticky; top:10px; z-index:10;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.tab {
+  flex:1; padding:10px 4px; font-size:9.5px; font-weight:600; color:var(--tx3);
+  border-radius:12px; cursor:pointer; text-align:center; transition:all 0.18s;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  -webkit-tap-highlight-color:transparent;
+}
+.tab:active { transform:scale(0.95); }
+.tab:hover:not(.active) { color: var(--tx2); background: rgba(255,255,255,0.04); }
+.tab-ic { width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition:all 0.25s; }
+.tab.active {
+  background: linear-gradient(135deg, rgba(212,165,116,0.25), rgba(184,148,77,0.2)) !important;
+  color: #e8c99a !important;
+  border: 1px solid rgba(212,165,116,0.3);
+  font-weight:700;
+  box-shadow: 0 0 12px rgba(212,165,116,0.15), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.page { display:none; }
+.page.active { display:block; animation: x28fade 0.18s ease !important; }

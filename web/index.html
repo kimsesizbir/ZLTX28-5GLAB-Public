@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>ZLT X28 · 5G Panel</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d4a574'/%3E%3Crect x='13' y='14' width='5' height='12' rx='1.5' fill='%23000'/%3E%3Crect x='7' y='18' width='4' height='8' rx='1.5' fill='%23000' opacity='0.7'/%3E%3Crect x='20' y='16' width='4' height='10' rx='1.5' fill='%23000' opacity='0.7'/%3E%3Ccircle cx='15.5' cy='9' r='2.5' fill='%23000'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0a0d12">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- NAV -->
+  <div class="nav">
+    <div class="nav-l">
+      <div class="nav-logo-wrap">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="11" width="4" height="9" rx="1" fill="#000"/>
+          <rect x="6" y="14" width="3" height="6" rx="1" fill="#000" opacity="0.7"/>
+          <rect x="15" y="13" width="3" height="7" rx="1" fill="#000" opacity="0.7"/>
+          <rect x="2" y="17" width="2.5" height="3" rx="0.8" fill="#000" opacity="0.4"/>
+          <rect x="19.5" y="17" width="2.5" height="3" rx="0.8" fill="#000" opacity="0.4"/>
+          <circle cx="12" cy="7.5" r="2" fill="#000"/>
+          <path d="M12 9.5v1.5" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="nav-title" style="line-height:1.1">ZLT X28</div>
+        <div style="font-size:9px;color:var(--tx3);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-top:1px">5G Panel</div>
+      </div>
+    </div>
+    <div id="navClock" style="text-align:right;line-height:1.2">
+      <div id="navTime" style="font-size:14px;font-weight:700;font-family:var(--mono);letter-spacing:0.5px;color:var(--tx)">--:--:--</div>
+      <div id="navDate" style="font-size:8.5px;color:var(--tx3);font-weight:600;letter-spacing:0.3px;margin-top:1px">--- -- ----</div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('dash',this)"><svg class="tab-ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</div>
+    <div class="tab" onclick="showTab('profil',this)"><svg class="tab-ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>Profiller</div>
+    <div class="tab" onclick="showTab('geo',this)"><svg class="tab-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3c-2.5 3-4 5.5-4 9s1.5 6 4 9"/><path d="M12 3c2.5 3 4 5.5 4 9s-1.5 6-4 9"/><path d="M3 12h18"/></svg>Geo/DNS</div>
+    <div class="tab" onclick="showTab('config',this)"><svg class="tab-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8l2.8-2.8M17 7l2.8-2.8"/></svg>Config</div>
+    <div class="tab" onclick="showTab('modem',this)"><svg class="tab-ic" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 8h.01M9 8h.01M12 8h3"/></svg>Modem</div>
+    <div class="tab" onclick="showTab('log',this)"><svg class="tab-ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>Log</div>
+    <div class="tab" onclick="showTab('about',this)" title="Modem Hakkinda" style="flex:0 0 auto;padding:0 12px"><svg class="tab-ic" viewBox="0 0 24 24" style="margin:0"><circle cx="12" cy="5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="19" r="1.7" fill="currentColor"/></svg></div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="page active" id="page-dash">
+    <!-- HERO CARD -->
+    <div class="hero-card">
+      <div class="hc-top">
+        <div class="hc-dot-wrap"><div class="hc-dot"></div>AKTİF</div>
+        <div class="hc-badge" id="heroProto">VLESS</div>
+      </div>
+      <div class="hc-name" id="heroName">-</div>
+      <div class="hc-addr-row">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;opacity:.7"><rect x="3" y="4" width="18" height="7" rx="2" stroke="var(--cyan)" stroke-width="1.8"/><rect x="3" y="13" width="18" height="7" rx="2" stroke="var(--cyan)" stroke-width="1.8"/><circle cx="7" cy="7.5" r="1" fill="var(--cyan)"/><circle cx="7" cy="16.5" r="1" fill="var(--cyan)"/></svg>
+        <span id="heroAddr">-</span>
+      </div>
+      <div class="hc-svc-row">
+        <div class="hc-svc"><div class="hc-svc-lbl">XRAY</div><div class="hc-svc-val" id="svcXray">&#9679; ...</div></div>
+        <div class="hc-svc"><div class="hc-svc-lbl">TPROXY</div><div class="hc-svc-val" id="svcTProxy">&#9679; ...</div></div>
+        <div class="hc-svc"><div class="hc-svc-lbl">TUN</div><div class="hc-svc-val" id="svcTun">&#9679; ...</div></div>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="mc"><div class="mc-lbl">CPU</div><div style="display:flex;align-items:baseline;gap:3px"><span class="mc-val" id="cpuV">--</span><span style="font-size:13px;color:var(--tx3)">%</span></div><div class="mc-bar"><div class="mc-fill" id="cpuFill" style="width:0%"></div></div></div>
+      <div class="mc"><div class="mc-lbl">RAM</div><div style="display:flex;align-items:baseline;gap:3px"><span class="mc-val" id="ramV">--</span><span style="font-size:13px;color:var(--tx3)">MB</span></div><div class="mc-sub" id="ramSub">yükleniyor...</div><div class="mc-bar"><div class="mc-fill" id="ramFill" style="width:0%;background:linear-gradient(90deg,#a78bfa,#7c6cfa)"></div></div></div>
+      <div class="mc"><div class="mc-lbl">Sıcaklık</div><div style="display:flex;align-items:baseline;gap:3px"><span class="mc-val" id="tempV">--</span><span style="font-size:13px;color:var(--tx3)">°C</span></div><div class="mc-sub" id="tempSub">yükleniyor...</div><div class="mc-bar"><div class="mc-fill" id="tempFill" style="width:0%;background:linear-gradient(90deg,#ff9800,#ff5370)"></div></div></div>
+      <div class="mc"><div class="mc-lbl">Uptime</div><div style="display:flex;align-items:baseline;gap:3px"><span class="mc-val" id="uptV">--</span><span style="font-size:13px;color:var(--tx3)" id="uptU">dk</span></div><div class="mc-sub" id="uptS">yükleniyor...</div><div class="mc-bar"><div class="mc-fill" id="uptFill" style="width:0%;background:linear-gradient(90deg,var(--amber),var(--green))"></div></div></div>
+    </div>
+
+    <!-- SINYAL KARTI -->
+    <div class="sig-card">
+      <div class="sig-top">
+        <div style="flex:1;min-width:0">
+          <div class="sig-op" id="simOp">TurkTelekom</div>
+          <div class="sig-sub" id="simMcc">TR &middot; MCC:286 &middot; MNC:03</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
+          <div class="sig-gen" id="simGen">5G SA</div>
+          <div style="font-size:9px;color:var(--green);font-weight:700;font-family:var(--mono)">&#9679; Online</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+        <div class="sig-bars" id="simBars"></div>
+        <span style="font-size:10px;color:var(--tx2);font-family:var(--mono);font-weight:700" id="sigLevel">Cok Iyi</span>
+        <div style="margin-left:auto;font-size:9px;color:var(--tx3);font-family:var(--mono);background:rgba(255,255,255,0.04);padding:3px 7px;border-radius:5px;border:1px solid var(--border)" id="simModule">RG500L-EU</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px">
+        <div style="background:rgba(212,165,116,0.08);border:1px solid rgba(212,165,116,0.2);border-radius:10px;padding:10px;text-align:center">
+          <div style="font-size:8px;color:var(--tx3);text-transform:uppercase;letter-spacing:.6px;font-weight:700;margin-bottom:5px">RSRP</div>
+          <div style="font-size:20px;font-weight:900;font-family:var(--mono);color:var(--cyan);line-height:1"><span id="simRsrp">-106</span></div>
+          <div style="font-size:8px;color:var(--tx3);margin-top:3px">dBm</div>
+        </div>
+        <div style="background:rgba(77,184,116,0.08);border:1px solid rgba(77,184,116,0.2);border-radius:10px;padding:10px;text-align:center">
+          <div style="font-size:8px;color:var(--tx3);text-transform:uppercase;letter-spacing:.6px;font-weight:700;margin-bottom:5px">SINR</div>
+          <div style="font-size:20px;font-weight:900;font-family:var(--mono);line-height:1" id="sinrVal"><span id="simSinr">20.0</span></div>
+          <div style="font-size:8px;color:var(--tx3);margin-top:3px">dB</div>
+        </div>
+        <div style="background:rgba(255,183,77,0.08);border:1px solid rgba(255,183,77,0.2);border-radius:10px;padding:10px;text-align:center">
+          <div style="font-size:8px;color:var(--tx3);text-transform:uppercase;letter-spacing:.6px;font-weight:700;margin-bottom:5px">RSRQ</div>
+          <div style="font-size:20px;font-weight:900;font-family:var(--mono);color:var(--amber);line-height:1" id="rsrq">-11</div>
+          <div style="font-size:8px;color:var(--tx3);margin-top:3px">dB</div>
+        </div>
+      </div>
+      <div id="caBox" style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:10px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:10px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.6px">Carrier Aggregation</span>
+          <span id="caBadge" style="font-size:10px;font-weight:800;font-family:var(--mono);color:var(--cyan);background:rgba(212,165,116,0.15);padding:2px 8px;border-radius:6px;border:1px solid rgba(212,165,116,0.3)">2xCA</span>
+        </div>
+        <div id="caCarriers" style="display:flex;flex-direction:column;gap:5px"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
+        <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;padding:8px;text-align:center">
+          <div style="font-size:8px;color:var(--tx3);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">MIMO</div>
+          <div style="font-size:13px;font-weight:800;font-family:var(--mono);color:var(--tx)" id="simMimo">1x1</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;padding:8px;text-align:center">
+          <div style="font-size:8px;color:var(--tx3);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">DL MCS</div>
+          <div style="font-size:13px;font-weight:800;font-family:var(--mono);color:var(--green)" id="simDlMcs">-</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;padding:8px;text-align:center">
+          <div style="font-size:8px;color:var(--tx3);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">UL MCS</div>
+          <div style="font-size:13px;font-weight:800;font-family:var(--mono);color:var(--amber)" id="simUlMcs">-</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bw">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span style="font-weight:700;font-size:13px;color:var(--tx)">Ag Trafigi</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+        <div style="background:rgba(91, 143, 230, 0.08);border:1px solid rgba(91, 143, 230, 0.2);border-radius:8px;padding:10px">
+          <div style="font-size:9px;color:var(--green);text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-bottom:4px">Indirme</div>
+          <div style="font-weight:800;font-family:var(--mono);color:var(--green);font-size:17px" id="dlV">2.3 MB/s</div>
+        </div>
+        <div style="background:rgba(212, 165, 116, 0.08);border:1px solid rgba(212, 165, 116, 0.2);border-radius:8px;padding:10px">
+          <div style="font-size:9px;color:var(--cyan);text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-bottom:4px">Yukleme</div>
+          <div style="font-weight:800;font-family:var(--mono);color:var(--cyan);font-size:17px" id="ulV">0.1 KB/s</div>
+        </div>
+      </div>
+      <div class="bw-bars" id="bwBars"></div>
+      <div class="bw-totals">
+        <div class="bw-total-item"><div class="bw-total-icon ico-d">v</div><div><div class="bw-total-val" id="totalDl">...</div><div class="bw-total-lbl">Bugün İndirme</div></div></div>
+        <div class="bw-total-item"><div class="bw-total-icon ico-u">^</div><div><div class="bw-total-val" id="totalUl">...</div><div class="bw-total-lbl">Bugün Yükleme</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFiL -->
+  <div class="page" id="page-profil">
+    <div class="card">
+      <div class="sec-title" style="margin-bottom:18px">Servis Kontrolu</div>
+      <div class="sg3">
+        <button class="sbtn sbtn-go" onclick="svc('start')">Baslat</button>
+        <button class="sbtn sbtn-stop" onclick="svc('stop')">Durdur</button>
+        <button class="sbtn sbtn-rst" onclick="svc('restart')">Yeniden</button>
+      </div>
+      <div class="sg3" style="margin-bottom:14px">
+        <button class="sbtn sbtn-tun" onclick="callCmd('tun_start')">TUN Aç</button>
+        <button class="sbtn sbtn-off" onclick="callCmd('tun_stop')">TUN Kapat</button>
+        <button class="sbtn sbtn-rb" onclick="callCmd('reboot')">Reboot</button>
+      </div>
+      <div class="togrow" onclick="toggleAuto()">
+        <div><div class="tog-lbl">Otomatik Baslat</div></div>
+        <div class="tog on" id="autoTog"><div class="togk"></div></div>
+      </div>
+    </div>
+    <div class="prof-add" data-xfr="1" style="background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:16px;margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4db874" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        <span style="font-size:13px;font-weight:600;color:var(--tx)">Profil Ekle</span>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <input class="inp" id="profLink" placeholder="vless://  vmess://  trojan://" style="flex:1;margin:0;font-size:12px">
+        <button type="button" onclick="addProf()" style="padding:0 16px;background:#4db874;color:#0d1117;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">+ Ekle</button>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button type="button" onclick="manualAdd()" style="flex:1;padding:9px;background:rgba(91,143,230,0.07);border:1px solid rgba(91,143,230,0.25);border-radius:9px;color:#5b8fe6;font-size:12px;cursor:pointer">Manuel Giris</button>
+      </div>
+    </div>
+    <div class="proflist">
+      <div class="pl-hdr" data-xfr="1" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:0 2px">
+        <div class="pl-title" style="font-size:13px;font-weight:600;color:var(--tx);display:flex;align-items:center;gap:6px">Profil Listesi</div>
+        <button class="pingall" onclick="pingAll()" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:8px;padding:6px 13px;color:var(--tx2);font-size:12px;cursor:pointer">Hepsini Ping</button>
+      </div>
+      <div id="profList"></div>
+    </div>
+  </div>
+
+  <!-- GEO/DNS -->
+  <div class="page" id="page-geo">
+    <div class="geodns">
+      <div class="sec-title">Geo Veritabanlari</div>
+      <div class="geo-row">
+        <div><div class="geo-name">geoip.dat</div><div class="geo-date">18.4 MB &middot; v2024.12 &middot; Bugun</div></div>
+        <div style="display:flex;gap:6px">
+          <button class="geo-btn gb-u" onclick="updGeo('geoip')">Guncelle</button>
+          <button class="geo-btn gb-d" onclick="delGeo('geoip')">Sil</button>
+        </div>
+      </div>
+      <div class="geo-row">
+        <div><div class="geo-name">geosite.dat</div><div class="geo-date">10.1 MB &middot; v2024.12 &middot; Bugun</div></div>
+        <div style="display:flex;gap:6px">
+          <button class="geo-btn gb-u" onclick="updGeo('geosite')">Guncelle</button>
+          <button class="geo-btn gb-d" onclick="delGeo('geosite')">Sil</button>
+        </div>
+      </div>
+    </div>
+    <div class="geodns">
+      <div class="dns-hdr">
+        <div class="dns-ic">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4db874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="dns-title">DNS Sunucuları</div>
+          <div class="dns-sub">config.json · dns.servers</div>
+        </div>
+        <div class="dns-badge" id="dnsBadge">—</div>
+      </div>
+      <div class="dns-presets">
+        <button class="dns-pre" onclick="setDnsPreset('1.1.1.1','1.0.0.1','Cloudflare',this)">
+          <span class="dpre-name">Cloudflare</span><span class="dpre-addr">1.1.1.1 / 1.0.0.1</span>
+        </button>
+        <button class="dns-pre" onclick="setDnsPreset('8.8.8.8','8.8.4.4','Google',this)">
+          <span class="dpre-name">Google</span><span class="dpre-addr">8.8.8.8 / 8.8.4.4</span>
+        </button>
+        <button class="dns-pre" onclick="setDnsPreset('94.140.14.14','94.140.15.15','AdGuard',this)">
+          <span class="dpre-name">AdGuard</span><span class="dpre-addr">94.140.14.14</span>
+        </button>
+        <button class="dns-pre" onclick="setDnsPreset('9.9.9.9','149.112.112.112','Quad9',this)">
+          <span class="dpre-name">Quad9</span><span class="dpre-addr">9.9.9.9</span>
+        </button>
+      </div>
+      <div class="dns-row">
+        <div>
+          <div class="dns-lbl">DNS 1</div>
+          <input class="dns-inp" id="dns1Inp" placeholder="1.1.1.1" autocomplete="off" oninput="updateDnsBadge()">
+        </div>
+        <div>
+          <div class="dns-lbl">DNS 2</div>
+          <input class="dns-inp" id="dns2Inp" placeholder="8.8.8.8" autocomplete="off" oninput="updateDnsBadge()">
+        </div>
+      </div>
+      <div class="fb" id="dnsFb" style="display:none;margin-top:10px"></div>
+      <button class="btn btn-g" style="width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:7px" onclick="saveDnsServers()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Kaydet
+      </button>
+    </div>
+    <div class="geodns adb-card">
+      <div class="adb-hdr">
+        <div class="adb-ic">S</div>
+        <div><div class="adb-title">Reklam ve Izleyici Engelleme</div><div class="adb-sub">Xray routing DNS seviyesinde</div></div>
+      </div>
+      <div class="adb-list" id="adbList"></div>
+      <button class="adb-apply" onclick="applyAdb()">Kurallari config.json Yaz</button>
+      <div class="fb" id="adbFb"></div>
+    </div>
+  </div>
+
+  <!-- CONFIG -->
+  <div class="page" id="page-config">
+    <div class="ttl-card">
+      <div class="sec-title">TTL Sabitleme</div>
+      <div class="ttl-field">
+        <span class="ttl-field-lbl">Deger</span>
+        <input class="ttl-field-inp" id="ttlInp" type="number" min="1" max="255" placeholder="1 – 255" oninput="onTTL(this.value)">
+        <span class="ttl-field-hint">0–255</span>
+      </div>
+      <div class="ttl-status">
+        <div class="ttl-status-l">
+          <div class="ttl-status-dot" id="ttlDot"></div>
+          <span class="ttl-status-lbl">Aktif Deger</span>
+        </div>
+        <span class="ttl-status-val" id="ttlDisp">—</span>
+      </div>
+      <div class="ttl-actions">
+        <button class="ttl-btn-apply" onclick="applyTTL()">Uygula</button>
+        <button class="ttl-btn-off" onclick="offTTL()">Kapat</button>
+      </div>
+      <div class="fb" id="ttlFb" style="margin-top:10px"></div>
+    </div>
+    <div class="config-card">
+      <div class="sec-title">config.json</div>
+      <textarea class="cfg-editor" id="cfgEd" spellcheck="false">{
+  "log": { "loglevel": "warning" },
+  "inbounds": [{ "tag": "tproxy-in", "port": 12345, "protocol": "dokodemo-door", "settings": { "network": "tcp,udp", "followRedirect": true } }],
+  "outbounds": [
+    { "tag": "proxy", "protocol": "vless", "settings": {}, "streamSettings": { "network": "ws", "security": "tls", "wsSettings": { "path": "/" } } },
+    { "tag": "direct", "protocol": "freedom" },
+    { "tag": "block", "protocol": "blackhole" }
+  ],
+  "routing": { "domainStrategy": "IPIfNonMatch", "rules": [] }
+}</textarea>
+      <div class="btn-row">
+        <button class="btn btn-g" onclick="saveCfg()">Kaydet</button>
+        <button class="btn btn-p" onclick="resetCfg()">Sifirla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODEM -->
+  <div class="page" id="page-modem">
+
+    <!-- Sebeke Modu + Secim -->
+    <div class="card">
+
+      <!-- Mevcut durum ozeti -->
+      <div class="nmode-status-row">
+        <div class="nmode-stat"><span class="nmode-stat-l">Ag</span><span class="nmode-stat-v" id="bsNetType">—</span></div>
+        <div class="nmode-stat"><span class="nmode-stat-l">LTE Band</span><span class="nmode-stat-v amber" id="bsActBand">—</span></div>
+        <div class="nmode-stat"><span class="nmode-stat-l">5G Band</span><span class="nmode-stat-v green" id="bsNrBand">—</span></div>
+        <div class="nmode-stat"><span class="nmode-stat-l">PCI</span><span class="nmode-stat-v" id="bsLtePci">—</span></div>
+        <button class="band-btn-small" style="margin-left:auto" onclick="loadBandStatus()">&#8635;</button>
+      </div>
+
+      <!-- Sebeke Modu secimi -->
+      <div class="sec-title" style="margin:16px 0 12px">Sebeke Modu</div>
+      <div class="nmode-chips">
+        <label class="nmode-chip"><input type="radio" name="netMode" value="GW_ONLY"><span>3G</span></label>
+        <label class="nmode-chip"><input type="radio" name="netMode" value="LTE_ONLY"><span>4G LTE</span></label>
+        <label class="nmode-chip"><input type="radio" name="netMode" value="WL_AND_NSA"><span>5G NSA</span></label>
+        <label class="nmode-chip"><input type="radio" name="netMode" value="NR5G_SA_ONLY"><span>5G SA</span></label>
+        <label class="nmode-chip"><input type="radio" name="netMode" value="auto_select" checked><span>Otomatik</span></label>
+      </div>
+      <button class="band-apply-main" style="margin-top:10px;width:100%" onclick="applyNetMode()">Modu Uygula</button>
+      <div class="fb" id="modeFb" style="margin-top:8px"></div>
+
+      <!-- Oto / Manuel sebeke secimi -->
+      <div class="sec-title" style="margin:18px 0 12px">Sebeke Secimi</div>
+      <div class="nsel-row">
+        <label class="nmode-chip"><input type="radio" name="nselType" value="auto" checked><span>Otomatik</span></label>
+        <label class="nmode-chip"><input type="radio" name="nselType" value="manual"><span>Manuel</span></label>
+      </div>
+      <div id="manualNetWrap" style="display:none;margin-top:12px">
+        <button class="band-btn-small" style="width:100%;padding:9px;margin-bottom:8px" onclick="scanNetworks()">&#128246; Ag Tara</button>
+        <div id="netScanList" style="display:flex;flex-direction:column;gap:6px"></div>
+      </div>
+      <div class="fb" id="nselFb" style="margin-top:8px"></div>
+    </div>
+
+    <!-- 4G LTE -->
+    <div class="card band-section">
+      <div class="band-section-head">
+        <span class="band-section-title">4G LTE</span>
+        <div class="band-head-btns">
+          <button class="band-btn-small" onclick="selAll('lte',true)">Tumunu Sec</button>
+          <button class="band-btn-small" onclick="selAll('lte',false)">Kaldir</button>
+        </div>
+        <span class="band-count" id="lteCnt">0 / 11 secili</span>
+      </div>
+      <div class="band-chips-wrap" id="lteChips">
+        <label class="bchip "><input type="checkbox" value="1"><span>B1</span></label>
+        <label class="bchip "><input type="checkbox" value="3"><span>B3</span></label>
+        <label class="bchip "><input type="checkbox" value="5"><span>B5</span></label>
+        <label class="bchip "><input type="checkbox" value="7"><span>B7</span></label>
+        <label class="bchip "><input type="checkbox" value="8"><span>B8</span></label>
+        <label class="bchip "><input type="checkbox" value="20"><span>B20</span></label>
+        <label class="bchip "><input type="checkbox" value="28"><span>B28</span></label>
+        <label class="bchip "><input type="checkbox" value="32"><span>B32</span></label>
+        <label class="bchip "><input type="checkbox" value="38"><span>B38</span></label>
+        <label class="bchip "><input type="checkbox" value="40"><span>B40</span></label>
+        <label class="bchip "><input type="checkbox" value="41"><span>B41</span></label>
+      </div>
+      <div class="band-apply-row">
+        <button class="band-apply-main" onclick="applyLteBand()">4G Bantlarini Uygula</button>
+      </div>
+      <div class="fb" id="lteFb" style="margin-top:8px"></div>
+    </div>
+
+    <!-- 5G NSA -->
+    <div class="card band-section">
+      <div class="band-section-head">
+        <span class="band-section-title">5G NSA</span>
+        <div class="band-head-btns">
+          <button class="band-btn-small" onclick="selAll('nsa',true)">Tumunu Sec</button>
+          <button class="band-btn-small" onclick="selAll('nsa',false)">Kaldir</button>
+        </div>
+        <span class="band-count" id="nsaCnt">0 / 13 secili</span>
+      </div>
+      <div class="band-chips-wrap" id="nsaChips">
+        <label class="bchip nr5g"><input type="checkbox" value="1"><span>n1</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="3"><span>n3</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="5"><span>n5</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="7"><span>n7</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="8"><span>n8</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="20"><span>n20</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="28"><span>n28</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="38"><span>n38</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="40"><span>n40</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="41"><span>n41</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="77"><span>n77</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="78"><span>n78</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="79"><span>n79</span></label>
+      </div>
+      <div class="band-apply-row">
+        <button class="band-apply-main" onclick="applyNrBand('NSA')">5G NSA Uygula</button>
+      </div>
+      <div class="fb" id="nsaFb" style="margin-top:8px"></div>
+    </div>
+
+    <!-- 5G SA -->
+    <div class="card band-section">
+      <div class="band-section-head">
+        <span class="band-section-title">5G SA</span>
+        <div class="band-head-btns">
+          <button class="band-btn-small" onclick="selAll('sa',true)">Tumunu Sec</button>
+          <button class="band-btn-small" onclick="selAll('sa',false)">Kaldir</button>
+        </div>
+        <span class="band-count" id="saCnt">0 / 13 secili</span>
+      </div>
+      <div class="band-chips-wrap" id="saChips">
+        <label class="bchip nr5g"><input type="checkbox" value="1"><span>n1</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="3"><span>n3</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="5"><span>n5</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="7"><span>n7</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="8"><span>n8</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="20"><span>n20</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="28"><span>n28</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="38"><span>n38</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="40"><span>n40</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="41"><span>n41</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="77"><span>n77</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="78"><span>n78</span></label>
+        <label class="bchip nr5g"><input type="checkbox" value="79"><span>n79</span></label>
+      </div>
+      <div class="band-apply-row">
+        <button class="band-apply-main" onclick="applyNrBand('SA')">5G SA Uygula</button>
+      </div>
+      <div class="fb" id="saFb" style="margin-top:8px"></div>
+    </div>
+
+    <!-- Hucre Kilitleme -->
+    <div class="card band-section">
+      <div class="sec-title" style="margin-bottom:14px">LTE Hucre Kilitleme</div>
+      <div style="display:flex;gap:10px;margin-bottom:10px">
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+          <span class="band-info-lbl" style="font-size:9px;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px">PCI</span>
+          <input id="cellPci" type="number" placeholder="468" min="0" max="503"
+            style="background:rgba(0,0,0,0.2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--tx);font-size:15px;font-family:var(--mono);outline:none;width:100%;box-sizing:border-box;-moz-appearance:textfield">
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+          <span class="band-info-lbl" style="font-size:9px;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px">EARFCN</span>
+          <input id="cellEarfcn" type="number" placeholder="3725" min="0"
+            style="background:rgba(0,0,0,0.2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--tx);font-size:15px;font-family:var(--mono);outline:none;width:100%;box-sizing:border-box;-moz-appearance:textfield">
+        </div>
+      </div>
+      <div style="font-size:10px;color:var(--tx3);margin-bottom:12px;font-family:var(--mono)" id="cellHint">Mevcut PCI: <span id="cellCurPci">—</span></div>
+      <div style="display:flex;gap:8px">
+        <button class="band-apply-main" style="flex:1" onclick="lockCell()">Hucreyi Kilitle</button>
+        <button class="band-btn-small" style="padding:10px 16px;color:#ff5370;border-color:rgba(255,83,112,0.3)" onclick="unlockCell()">Kilidi Kaldir</button>
+      </div>
+      <div class="fb" id="cellFb" style="margin-top:8px"></div>
+    </div>
+
+    <!-- Sifirla -->
+    <div style="padding:0 2px 18px">
+      <button onclick="resetAllBands()" style="width:100%;padding:11px;border-radius:10px;border:1px solid rgba(255,83,112,0.25);background:rgba(255,83,112,0.06);color:#ff5370;font-size:12px;font-weight:700;cursor:pointer;">Tum Band Ayarlarini Sifirla (Otomatik)</button>
+      <div class="fb" id="resetFb" style="margin-top:8px"></div>
+    </div>
+
+  </div>
+
+  <!-- LOG -->
+  <div class="page" id="page-log">
+    <div class="logcard">
+      <div class="log-hdr">
+        <button id="logReloadBtn" class="clr-btn" onclick="loadXrayLog()">&#8634; Yenile</button>
+        <span class="log-ttl">// XRAY LOG</span>
+        <button class="clr-btn" onclick="clearLog()">Temizle</button>
+      </div>
+      <div class="log-body" id="logBody"></div>
+    </div>
+  </div>
+
+  <!-- MODEM HAKKINDA -->
+  <div class="page" id="page-about">
+    <div class="ab-card">
+      <div class="ab-hdr">
+        <span class="ab-ttl">// MODEM HAKKINDA</span>
+        <button class="ab-btn" onclick="loadAboutInfo()">Yenile</button>
+      </div>
+      <div class="ab-grid">
+        <div class="ab-item"><div class="ab-k">Cihaz</div><div class="ab-v accent" id="ab-device">-</div></div>
+        <div class="ab-item"><div class="ab-k">Kernel / Mimari</div><div class="ab-v" id="ab-kernel">-</div></div>
+        <div class="ab-item"><div class="ab-k">Çalışma Süresi</div><div class="ab-v" id="ab-uptime">-</div></div>
+        <div class="ab-item"><div class="ab-k">Sıcaklık / Yük</div><div class="ab-v" id="ab-temp">-</div></div>
+        <div class="ab-item"><div class="ab-k">LAN IP (br0)</div><div class="ab-v" id="ab-lan">-</div></div>
+        <div class="ab-item"><div class="ab-k">WAN IP (ccmni1)</div><div class="ab-v" id="ab-wan">-</div></div>
+      </div>
+    </div>
+    <div class="ab-card">
+      <div class="ab-hdr">
+        <span class="ab-ttl">// XRAY &amp; SİSTEM</span>
+      </div>
+      <div class="ab-grid">
+        <div class="ab-item"><div class="ab-k">Xray Sürüm</div><div class="ab-v accent" id="ab-xver">-</div></div>
+        <div class="ab-item"><div class="ab-k">Xray RAM / PID</div><div class="ab-v" id="ab-xram">-</div></div>
+        <div class="ab-item"><div class="ab-k">Açık FD / Limit</div><div class="ab-v" id="ab-xfd">-</div></div>
+        <div class="ab-item"><div class="ab-k">Tünel / Oto Başlat</div><div class="ab-v" id="ab-tun">-</div></div>
+        <div class="ab-item"><div class="ab-k">RAM (Kullanılan / Boş)</div><div class="ab-v" id="ab-ram">-</div></div>
+        <div class="ab-item"><div class="ab-k">Swap / Panel RAM</div><div class="ab-v" id="ab-swap">-</div></div>
+        <div class="ab-item"><div class="ab-k">/data Depolama</div><div class="ab-v" id="ab-ddata">-</div></div>
+        <div class="ab-item"><div class="ab-k">/tmp Bellek Disk</div><div class="ab-v" id="ab-dtmp">-</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE EDIT MODAL -->
+  <div class="edit-modal" id="editModal">
+    <div class="edit-box">
+      <div class="mhandle"></div>
+      <div class="mt" id="editModalTitle">Profil Düzenle</div>
+      <div class="edit-inp-wrap">
+        <div class="edit-inp-lbl">Profil Adı</div>
+        <input class="edit-inp" id="editName" placeholder="profil_adi" autocomplete="off">
+      </div>
+      <div class="edit-inp-wrap">
+        <div class="edit-inp-lbl">UUID / ID</div>
+        <input class="edit-inp" id="editUuid" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off">
+      </div>
+      <div class="edit-row2">
+        <div>
+          <div class="edit-inp-lbl">Sunucu / Domain</div>
+          <input class="edit-inp" id="editAddr" placeholder="example.com" autocomplete="off">
+        </div>
+        <div>
+          <div class="edit-inp-lbl">Port</div>
+          <input class="edit-inp" id="editPort" placeholder="443" autocomplete="off">
+        </div>
+      </div>
+      <div class="edit-row2">
+        <div>
+          <div class="edit-inp-lbl">Ağ Tipi</div>
+          <select class="edit-sel" id="editNet">
+            <option value="ws">WebSocket</option>
+            <option value="tcp">TCP</option>
+            <option value="grpc">gRPC</option>
+            <option value="h2">HTTP/2</option>
+            <option value="quic">QUIC</option>
+          </select>
+        </div>
+        <div>
+          <div class="edit-inp-lbl">Güvenlik</div>
+          <select class="edit-sel" id="editSec">
+            <option value="tls">TLS</option>
+            <option value="none">None</option>
+            <option value="reality">Reality</option>
+          </select>
+        </div>
+      </div>
+      <div class="edit-row2">
+        <div>
+          <div class="edit-inp-lbl">Path</div>
+          <input class="edit-inp" id="editPath" placeholder="/" autocomplete="off">
+        </div>
+        <div>
+          <div class="edit-inp-lbl">SNI / Host</div>
+          <input class="edit-inp" id="editSni" placeholder="example.com" autocomplete="off">
+        </div>
+      </div>
+      <div>
+        <div id="xfRB" style="display:none">
+          <div class="edit-row2">
+            <div>
+              <div class="edit-inp-lbl">Public Key (pbk)</div>
+              <input class="edit-inp" id="editPbk" placeholder="" autocomplete="off">
+            </div>
+            <div>
+              <div class="edit-inp-lbl">Short ID (sid)</div>
+              <input class="edit-inp" id="editSid" placeholder="" autocomplete="off">
+            </div>
+          </div>
+          <div class="edit-row2">
+            <div>
+              <div class="edit-inp-lbl">Fingerprint (fp)</div>
+              <input class="edit-inp" id="editFp" placeholder="chrome" autocomplete="off">
+            </div>
+            <div>
+              <div class="edit-inp-lbl">spiderX (spx)</div>
+              <input class="edit-inp" id="editSpx" placeholder="/" autocomplete="off">
+            </div>
+          </div>
+        </div>
+        <div id="xfGB" style="display:none">
+          <div class="edit-inp-wrap">
+            <div class="edit-inp-lbl">gRPC ServiceName</div>
+            <input class="edit-inp" id="editSvcName" placeholder="" autocomplete="off">
+          </div>
+        </div>
+        <div class="edit-row2" style="margin-bottom:10px">
+          <div>
+            <div class="edit-inp-lbl">Flow</div>
+            <input class="edit-inp" id="editFlow" placeholder="" autocomplete="off">
+          </div>
+          <div>
+            <div class="edit-inp-lbl">Encryption</div>
+            <input class="edit-inp" id="editEnc" placeholder="none" autocomplete="off">
+          </div>
+        </div>
+      </div>
+      <div class="mbtns">
+        <button class="mbtn mb-c" onclick="closeEditModal()">İptal</button>
+        <button class="mbtn mb-ok" onclick="saveEdit()">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DNS MODAL -->
+  <div class="modal" id="dnsModal">
+    <div class="modal-box">
+      <div class="mhandle"></div>
+      <div class="mt">DNS Sunucusu Sec</div>
+      <div id="dnsOpts"></div>
+      <div class="mbtns">
+        <button class="mbtn mb-c" onclick="closeDns()">Iptal</button>
+        <button class="mbtn mb-ok" onclick="confirmDns()">Tamam</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/profiles-uri.js"></script>
+<script src="js/profiles.js"></script>
+<script src="js/routing.js"></script>
+<script src="js/config.js"></script>
+<script src="js/geo.js"></script>
+<script src="js/ttl.js"></script>
+<script src="js/modem.js"></script>
+<script src="js/logs.js"></script>
+<script src="js/about.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>

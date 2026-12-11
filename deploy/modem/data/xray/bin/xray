@@ -1,0 +1,4 @@
+#!/bin/sh
+ulimit -n 32768
+export GOGC=25 GOMEMLIMIT=72MiB
+exec /data/xray/bin/xray.bin "$@"

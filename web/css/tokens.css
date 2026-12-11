@@ -1,0 +1,53 @@
+/* Reset, design tokens, base typography, keyframes, and global scrollbars */
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+:root {
+  --bg: #080b10;
+  --surface: #0f1318;
+  --surface2: #141922;
+  --border: #1e2538;
+  --border2: rgba(212,165,116,0.12);
+  --glow: rgba(212,165,116,0.06);
+  --tx: #edf0f7;
+  --tx2: #9aa3b8;
+  --tx3: #5a6478;
+  --cyan: #d4a574;
+  --green: #4ecb71;
+  --amber: #ffb74d;
+  --purple: #b497ff;
+  --red: #ff5370;
+  --glow-cyan: rgba(212,165,116,0.12);
+  --glow-green: rgba(77,184,116,0.12);
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --card-shadow: 0 1px 3px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.25);
+}
+
+html { background: #080b10; }
+
+body {
+  background: radial-gradient(ellipse 120% 60% at 50% -10%, rgba(212,165,116,0.07) 0%, transparent 60%), var(--bg);
+  color: var(--tx);
+  font-family: var(--sans);
+  min-height: 100vh;
+  padding: 14px;
+  padding-bottom: 48px;
+  margin: 0;
+  opacity: 0;
+  transition: opacity .28s ease;
+}
+body.x28ready { opacity: 1; }
+
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+@keyframes fadein { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+@keyframes slideUp { from{transform:translateY(100%);opacity:0.5} to{transform:none;opacity:1} }
+@keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+@keyframes x28fade { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(212,165,116,0.2); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(212,165,116,0.4); }

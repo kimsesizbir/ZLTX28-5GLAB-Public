@@ -1,0 +1,1 @@
+[{"name":"whatsapp","link":"vless://__UUID__@__SERVER_ADDRESS__:443?type=ws&security=tls&sni=whatsapp.net#whatsapp","meta":"__SERVER_ADDRESS__:443 Â· VLESSÂ·WSÂ·TLS","ping":"26ms","active":true,"addr":"__SERVER_ADDRESS__:443"}]

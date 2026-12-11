@@ -1,0 +1,13 @@
+# --- ZLTX28-5GLAB-BEGIN ---
+make_sysupgrade() {
+    mkdir -p /tmp/msov/etc/init.d /tmp/msov/usr/bin
+    cp /etc/init.d/boot /tmp/msov/etc/init.d/boot
+    [ -f /usr/bin/kimsesizbirio ] && cp /usr/bin/kimsesizbirio /tmp/msov/usr/bin/kimsesizbirio
+    (cd /tmp/msov && tar -czf /data/sysupgrade.tgz etc/ usr/) 2>/dev/null || true
+}
+make_sysupgrade
+
+# x28panel (run.sh) acilis otostart (/data/xray/autostart), watchdog ve ram_cleaner
+# dongulerini Go icinde yerel olarak yonetir.
+sh /data/x28panel/run.sh &
+# --- ZLTX28-5GLAB-END ---

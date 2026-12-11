@@ -1,0 +1,125 @@
+{
+  "log": {
+    "access": "",
+    "loglevel": "warning",
+    "error": "/tmp/xray-error.log"
+  },
+  "inbounds": [
+    {
+      "port": 12345,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "network": "tcp,udp",
+        "followRedirect": true
+      }
+    },
+    {
+      "port": 1080,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": true
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "tag": "proxy",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "__SERVER_ADDRESS__",
+            "port": 443,
+            "users": [
+              {
+                "id": "__UUID__",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "whatsapp.net",
+          "verifyPeerCertByName": "__SERVER_ADDRESS__"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "whatsapp.net"
+          }
+        }
+      }
+    },
+    {
+      "tag": "direct",
+      "protocol": "freedom"
+    },
+    {
+      "tag": "block",
+      "protocol": "blackhole"
+    }
+  ],
+  "routing": {
+    "domainStrategy": "IPIfNonMatch",
+    "rules": [
+      {
+        "_xfb": true,
+        "type": "field",
+        "domain": [
+          "category:ads",
+          "category:trackers",
+          "category:malware",
+          "category:social",
+          "category:telemetry",
+          "category:adult"
+        ],
+        "outboundTag": "block"
+      },
+      {
+        "type": "field",
+        "ip": [
+          "127.0.0.0/8",
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16",
+          "169.254.0.0/16",
+          "::1/128",
+          "fc00::/7",
+          "fe80::/10"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
+        "domain": [
+          "domain:local",
+          "domain:lan",
+          "domain:localhost",
+          "full:localhost"
+        ],
+        "outboundTag": "direct"
+      }
+    ]
+  },
+  "dns": {
+    "servers": [
+      "1.1.1.1",
+      "1.0.0.1"
+    ]
+  },
+  "policy": {
+    "levels": {
+      "0": {
+        "handshake": 4,
+        "connIdle": 60,
+        "uplinkOnly": 1,
+        "downlinkOnly": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# Gerçek gizli config'ler ASLA commit edilmesin (sadece .example repoda)
+deploy/modem/data/xray/config.json
+deploy/modem/data/www/config.json
+deploy/modem/data/www/profiles.json
+web/config.json
+web/profiles.json
+auth.json
+
+# Çalışma-zamanı durum / log
+deploy/modem/data/xray/logs/
+deploy/modem/data/xray/ttl_value
+deploy/modem/data/xray/autostart
+*.state
+*.log
+
+# Yerel PC derleme çıktıları (deploy/bin/x28panel ve third_party/* repoda izlenir)
+dist/
+*.exe
+
+# Release artefaktları
+*.tar.gz
+
+# Yerel graphify indeksi ve ajan dosyaları
+graphify-out/
+.agents/

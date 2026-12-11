@@ -1,0 +1,4 @@
+# Hiçbir dosyada satır sonu dönüşümü yapma — byte'lar birebir korunsun (LF).
+# Modeme (busybox/Linux) giden scriptler CRLF olursa çalışmaz; MD5 de bozulur.
+* -text
+graphify-out/graph.json merge=graphify
